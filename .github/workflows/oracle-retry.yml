@@ -1,12 +1,18 @@
 name: Oracle Server Capacity Retry (every 45 min)
 
-# Wakes every 15 min (away from the busy :00 minute); only tries Oracle
-# when 45+ minutes have passed since the last try. Missed wake-ups are
-# covered by the next one.
+# Triggered by the iPhone Shortcut automations (every 45 min) and, as a
+# backup, GitHub's own schedule every 15 min. Any trigger within 35 min of
+# the last try is skipped, so tries never bunch up. Tick "force" on the
+# Run workflow button to try immediately.
 on:
   schedule:
     - cron: "8,23,38,53 * * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Try now even if the last try was under 35 min ago"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -34,11 +40,11 @@ jobs:
           elif [ -f scripts/oracle-retry/state.json ] && grep -q '"gotServer": true' scripts/oracle-retry/state.json; then
             echo "done=true" >> "$GITHUB_OUTPUT"
             echo "Oracle server already provisioned. Skipping."
-          elif [ "${{ github.event_name }}" = "schedule" ] && [ -f scripts/oracle-retry/state.json ] \
+          elif [ "${{ inputs.force }}" != "true" ] && [ -f scripts/oracle-retry/state.json ] \
                && last=$(grep -o '"lastAttemptEpoch": *[0-9]*' scripts/oracle-retry/state.json | grep -o '[0-9]*$') \
-               && [ -n "$last" ] && [ $(( $(date +%s) - last )) -lt $(( 44 * 60 )) ]; then
+               && [ -n "$last" ] && [ $(( $(date +%s) - last )) -lt $(( 35 * 60 )) ]; then
             echo "done=true" >> "$GITHUB_OUTPUT"
-            echo "Last try was $(( ($(date +%s) - last) / 60 )) min ago (< 45). Skipping this wake-up."
+            echo "Last try was $(( ($(date +%s) - last) / 60 )) min ago (< 35). Skipping."
           else
             echo "done=false" >> "$GITHUB_OUTPUT"
           fi

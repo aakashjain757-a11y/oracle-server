@@ -67,14 +67,12 @@ function nowIst() {
 function nextIst(minutes) {
   let dt = new Date(Date.now() + minutes * 60 * 1000);
   if (process.env.GITHUB_ACTIONS) {
-    // First wake-up slot (minutes 8/23/38/53, cron "8,23,38,53 * * * *")
-    // that is at least 44 min after now, matching the workflow's skip rule.
-    const earliest = Date.now() + 44 * 60 * 1000;
-    dt = new Date(earliest);
-    dt.setUTCSeconds(0, 0);
-    while (![8, 23, 38, 53].includes(dt.getUTCMinutes()) || dt.getTime() < earliest) {
-      dt = new Date(dt.getTime() + 60 * 1000);
-    }
+    // iPhone automations fire every 45 min from 00:00 IST (32 a day).
+    // Next slot on that grid that is at least 35 min away (the skip rule).
+    const IST = 5.5 * 3600 * 1000;
+    const slot = 45 * 60 * 1000;
+    const earliest = Date.now() + 35 * 60 * 1000;
+    dt = new Date(Math.ceil((earliest + IST) / slot) * slot - IST);
   }
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Kolkata",
