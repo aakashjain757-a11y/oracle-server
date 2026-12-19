@@ -1,0 +1,108 @@
+name: Oracle Server Capacity Retry (every 45 min)
+
+# Wakes every 15 min (away from the busy :00 minute); only tries Oracle
+# when 45+ minutes have passed since the last try. Missed wake-ups are
+# covered by the next one.
+on:
+  schedule:
+    - cron: "8,23,38,53 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oracle-retry
+  cancel-in-progress: false
+
+jobs:
+  retry-oracle-stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Stop early if server already succeeded or secrets missing
+        id: check_state
+        env:
+          HAS_STACK: ${{ secrets.OCI_STACK_ID != '' && secrets.OCI_CLI_KEY != '' }}
+        run: |
+          if [ "$HAS_STACK" != "true" ]; then
+            echo "done=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::OCI secrets not added yet. Skipping this run."
+          elif [ -f scripts/oracle-retry/state.json ] && grep -q '"gotServer": true' scripts/oracle-retry/state.json; then
+            echo "done=true" >> "$GITHUB_OUTPUT"
+            echo "Oracle server already provisioned. Skipping."
+          elif [ "${{ github.event_name }}" = "schedule" ] && [ -f scripts/oracle-retry/state.json ] \
+               && last=$(grep -o '"lastAttemptEpoch": *[0-9]*' scripts/oracle-retry/state.json | grep -o '[0-9]*$') \
+               && [ -n "$last" ] && [ $(( $(date +%s) - last )) -lt $(( 44 * 60 )) ]; then
+            echo "done=true" >> "$GITHUB_OUTPUT"
+            echo "Last try was $(( ($(date +%s) - last) / 60 )) min ago (< 45). Skipping this wake-up."
+          else
+            echo "done=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js
+        if: steps.check_state.outputs.done != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python
+        if: steps.check_state.outputs.done != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install OCI CLI
+        if: steps.check_state.outputs.done != 'true'
+        run: |
+          python -m pip install --quiet oci-cli
+          oci --version
+
+      - name: Configure OCI CLI from GitHub Secrets
+        if: steps.check_state.outputs.done != 'true'
+        env:
+          OCI_CLI_USER: ${{ secrets.OCI_CLI_USER }}
+          OCI_CLI_TENANCY: ${{ secrets.OCI_CLI_TENANCY }}
+          OCI_CLI_REGION: ${{ secrets.OCI_CLI_REGION }}
+          OCI_CLI_FINGERPRINT: ${{ secrets.OCI_CLI_FINGERPRINT }}
+          OCI_CLI_KEY: ${{ secrets.OCI_CLI_KEY }}
+        run: |
+          mkdir -p ~/.oci
+          chmod 700 ~/.oci
+          printf '%s\n' "$OCI_CLI_KEY" > ~/.oci/oci_api_key.pem
+          grep -q '^OCI_API_KEY' ~/.oci/oci_api_key.pem || echo 'OCI_API_KEY' >> ~/.oci/oci_api_key.pem
+          chmod 600 ~/.oci/oci_api_key.pem
+          cat > ~/.oci/config <<EOF
+          [DEFAULT]
+          user=$OCI_CLI_USER
+          fingerprint=$OCI_CLI_FINGERPRINT
+          tenancy=$OCI_CLI_TENANCY
+          region=$OCI_CLI_REGION
+          key_file=$HOME/.oci/oci_api_key.pem
+          EOF
+          chmod 600 ~/.oci/config
+
+      - name: Run Oracle Resource Manager apply attempt
+        if: steps.check_state.outputs.done != 'true'
+        env:
+          OCI_STACK_ID: ${{ secrets.OCI_STACK_ID }}
+        run: node scripts/oracle-retry/retry-stack.mjs --once
+
+      - name: Clean up temporary OCI credentials
+        if: always()
+        run: rm -rf ~/.oci
+
+      - name: Commit updated README and state
+        if: steps.check_state.outputs.done != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md scripts/oracle-retry/state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(oracle-retry): update server status"
+            git pull --rebase origin main
+            git push
+          fi

@@ -1,0 +1,47 @@
+{
+  "status": "SEARCHING",
+  "gotServer": false,
+  "totalAttempts": 6,
+  "lastAttemptAt": "2026-12-19 10:54:33 IST",
+  "lastAttemptEpoch": 1797657873,
+  "nextAttemptAt": "2026-12-19 11:55:11 IST",
+  "lastSummary": "Out of host capacity in the region. Will try again in 45 min.",
+  "history": [
+    {
+      "date": "2026-12-19",
+      "time": "2026-12-19 10:54:33 IST",
+      "result": "NOT_AVAILABLE",
+      "details": "Out of host capacity in the region."
+    },
+    {
+      "date": "2026-12-19",
+      "time": "2026-12-19 06:30:13 IST",
+      "result": "NOT_AVAILABLE",
+      "details": "Out of host capacity in the region."
+    },
+    {
+      "date": "2026-12-19",
+      "time": "2026-12-19 03:17:57 IST",
+      "result": "NOT_AVAILABLE",
+      "details": "Out of host capacity in the region."
+    },
+    {
+      "date": "2026-12-19",
+      "time": "2026-12-19 03:15:30 IST",
+      "result": "NOT_AVAILABLE",
+      "details": "Out of host capacity in the region."
+    },
+    {
+      "date": "2026-12-19",
+      "time": "2026-12-19 03:11:31 IST",
+      "result": "ERROR",
+      "details": "Setup issue: public key used instead of private (fixed)."
+    },
+    {
+      "date": "2026-12-19",
+      "time": "2026-12-19 03:09:43 IST",
+      "result": "ERROR",
+      "details": "Setup issue: key file label missing (fixed)."
+    }
+  ]
+}

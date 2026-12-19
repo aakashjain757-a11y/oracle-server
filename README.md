@@ -1,0 +1,21 @@
+# Oracle Server Status
+
+| | |
+|---|---|
+| **Got the server?** | ❌ **Not yet** |
+| **Tries today** | 6 |
+| **Total tries** | 6 |
+| **Last try** | 2026-12-19 10:54 IST |
+| **Next try** | 2026-12-19 11:55 IST |
+| **Last result** | Out of host capacity in the region. Will try again in 45 min. |
+
+## Last 24 tries
+
+| Time (IST) | Result | Details |
+|---|---|---|
+| 2026-12-19 10:54 | ❌ No capacity | Out of host capacity in the region. |
+| 2026-12-19 06:30 | ❌ No capacity | Out of host capacity in the region. |
+| 2026-12-19 03:17 | ❌ No capacity | Out of host capacity in the region. |
+| 2026-12-19 03:15 | ❌ No capacity | Out of host capacity in the region. |
+| 2026-12-19 03:11 | ⚠️ Error | Setup issue: public key used instead of private (fixed). |
+| 2026-12-19 03:09 | ⚠️ Error | Setup issue: key file label missing (fixed). |
