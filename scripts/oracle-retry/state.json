@@ -1,12 +1,18 @@
 {
   "status": "SEARCHING",
   "gotServer": false,
-  "totalAttempts": 15,
-  "lastAttemptAt": "2026-12-20 11:35:14 IST",
-  "lastAttemptEpoch": 1797746753,
-  "nextAttemptAt": "2026-12-20 12:45:00 IST",
+  "totalAttempts": 16,
+  "lastAttemptAt": "2026-12-20 14:00:40 IST",
+  "lastAttemptEpoch": 1797755510,
+  "nextAttemptAt": "2026-12-20 15:00:00 IST",
   "lastSummary": "Out of host capacity in the region. Will try again in 45 min.",
   "history": [
+    {
+      "date": "2026-12-20",
+      "time": "2026-12-20 14:00:40 IST",
+      "result": "NOT_AVAILABLE",
+      "details": "Out of host capacity in the region. Will try again in 45 min."
+    },
     {
       "date": "2026-12-20",
       "time": "2026-12-20 11:35:14 IST",
