@@ -3,16 +3,17 @@
 | | |
 |---|---|
 | **Got the server?** | ❌ **Not yet** |
-| **Tries today** | 6 |
-| **Total tries** | 24 |
-| **Last try** | 2026-12-21 15:16 IST |
-| **Next try** | 2026-12-21 16:30 IST |
+| **Tries today** | 1 |
+| **Total tries** | 25 |
+| **Last try** | 2026-12-22 01:00 IST |
+| **Next try** | 2026-12-22 02:15 IST |
 | **Last result** | Out of host capacity in the region. Will try again in 45 min. |
 
 ## Last 24 tries
 
 | Time (IST) | Result | Details |
 |---|---|---|
+| 2026-12-22 01:00 | ❌ No capacity | Out of host capacity in the region. Will try again in 45 min. |
 | 2026-12-21 15:16 | ❌ No capacity | Out of host capacity in the region. Will try again in 45 min. |
 | 2026-12-21 14:00 | ❌ No capacity | Out of host capacity in the region. Will try again in 45 min. |
 | 2026-12-21 09:10 | ❌ No capacity | Out of host capacity in the region. Will try again in 45 min. |
@@ -36,4 +37,3 @@
 | 2026-12-19 03:17 | ❌ No capacity | Out of host capacity in the region. |
 | 2026-12-19 03:15 | ❌ No capacity | Out of host capacity in the region. |
 | 2026-12-19 03:11 | ⚠️ Error | Setup issue: public key used instead of private (fixed). |
-| 2026-12-19 03:09 | ⚠️ Error | Setup issue: key file label missing (fixed). |
