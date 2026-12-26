@@ -3,16 +3,17 @@
 | | |
 |---|---|
 | **Got the server?** | ❌ **Not yet** |
-| **Tries today** | 6 |
-| **Total tries** | 49 |
-| **Last try** | 2026-12-26 21:58 IST |
-| **Next try** | 2026-12-26 23:15 IST |
+| **Tries today** | 1 |
+| **Total tries** | 50 |
+| **Last try** | 2026-12-27 01:49 IST |
+| **Next try** | 2026-12-27 03:00 IST |
 | **Last result** | Out of host capacity in the region. Will try again in 45 min. |
 
 ## Last 24 tries
 
 | Time (IST) | Result | Details |
 |---|---|---|
+| 2026-12-27 01:49 | ❌ No capacity | Out of host capacity in the region. Will try again in 45 min. |
 | 2026-12-26 21:58 | ❌ No capacity | Out of host capacity in the region. Will try again in 45 min. |
 | 2026-12-26 15:43 | ❌ No capacity | Out of host capacity in the region. Will try again in 45 min. |
 | 2026-12-26 14:01 | ❌ No capacity | Out of host capacity in the region. Will try again in 45 min. |
@@ -36,4 +37,3 @@
 | 2026-12-23 02:35 | ❌ No capacity | Out of host capacity in the region. Will try again in 45 min. |
 | 2026-12-22 21:15 | ❌ No capacity | Out of host capacity in the region. Will try again in 45 min. |
 | 2026-12-22 13:30 | ❌ No capacity | Out of host capacity in the region. Will try again in 45 min. |
-| 2026-12-22 07:18 | ❌ No capacity | Out of host capacity in the region. Will try again in 45 min. |
